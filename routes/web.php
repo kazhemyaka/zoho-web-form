@@ -9,6 +9,7 @@ Route::get('/', function () {
         'defaultValues' => [
             'deal_name' => '',
             'deal_stage' => '',
+            'deal_closing_date' => '',
             'account_name' => '',
             'account_website' => '',
             'account_phone' => '',

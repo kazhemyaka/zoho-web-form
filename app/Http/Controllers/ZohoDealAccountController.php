@@ -24,10 +24,11 @@ class ZohoDealAccountController extends Controller
             'Phone' => $validated['account_phone'] ?? null,
         ], static fn ($value) => $value !== null && $value !== '');
 
-        $dealData = [
+        $dealData = array_filter([
             'Deal_Name' => $validated['deal_name'],
             'Stage' => $validated['deal_stage'],
-        ];
+            'Closing_Date' => $validated['deal_closing_date'] ?? null,
+        ], static fn ($value) => $value !== null && $value !== '');
 
         try {
             $result = $this->zohoCrmService->createAccountAndDeal($accountData, $dealData);

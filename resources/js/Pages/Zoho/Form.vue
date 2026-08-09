@@ -12,6 +12,7 @@ const props = defineProps({
         default: () => ({
             deal_name: "",
             deal_stage: "",
+            deal_closing_date: "",
             account_name: "",
             account_website: "",
             account_phone: "",
@@ -22,6 +23,7 @@ const props = defineProps({
 const form = useForm({
     deal_name: props.defaultValues.deal_name,
     deal_stage: props.defaultValues.deal_stage,
+    deal_closing_date: props.defaultValues.deal_closing_date,
     account_name: props.defaultValues.account_name,
     account_website: props.defaultValues.account_website,
     account_phone: props.defaultValues.account_phone,
@@ -36,12 +38,12 @@ const dealStages = [
     "Qualification",
     "Needs Analysis",
     "Value Proposition",
-    "Id. Decision Makers",
-    "Perception Analysis",
+    "Identify Decision Makers",
     "Proposal/Price Quote",
     "Negotiation/Review",
     "Closed Won",
     "Closed Lost",
+    "Closed Lost to Competition",
 ];
 
 const submit = () => {
@@ -137,6 +139,25 @@ const submit = () => {
 
                     <div>
                         <InputLabel
+                            for="deal_closing_date"
+                            value="Closing Date"
+                            class="text-stone-700"
+                        />
+                        <TextInput
+                            id="deal_closing_date"
+                            v-model="form.deal_closing_date"
+                            type="date"
+                            class="mt-2 block w-full border-stone-300 bg-white text-stone-900 shadow-sm focus:border-stone-400 focus:ring-stone-400"
+                            autocomplete="off"
+                        />
+                        <InputError
+                            class="mt-2"
+                            :message="form.errors.deal_closing_date"
+                        />
+                    </div>
+
+                    <div>
+                        <InputLabel
                             for="account_name"
                             value="Account Name"
                             class="text-stone-700"
@@ -185,6 +206,7 @@ const submit = () => {
                             v-model="form.account_phone"
                             type="text"
                             placeholder="+1 555 123 4567"
+                            inputmode="tel"
                             class="mt-2 block w-full border-stone-300 bg-white text-stone-900 shadow-sm focus:border-stone-400 focus:ring-stone-400"
                             autocomplete="off"
                         />

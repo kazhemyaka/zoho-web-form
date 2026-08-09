@@ -24,9 +24,10 @@ class StoreZohoDealAccountRequest extends FormRequest
         return [
             'deal_name' => ['required', 'string', 'max:255'],
             'deal_stage' => ['required', 'string', 'max:100'],
+            'deal_closing_date' => ['nullable', 'date'],
             'account_name' => ['required', 'string', 'max:255'],
             'account_website' => ['nullable', 'url', 'max:255'],
-            'account_phone' => ['nullable', 'string', 'max:50'],
+            'account_phone' => ['nullable', 'regex:/^\+?[0-9\s().-]{5,20}$/', 'max:50'],
         ];
     }
 
@@ -40,8 +41,10 @@ class StoreZohoDealAccountRequest extends FormRequest
         return [
             'deal_name.required' => 'Deal name is required.',
             'deal_stage.required' => 'Deal stage is required.',
+            'deal_closing_date.date' => 'Deal closing date must be a valid date.',
             'account_name.required' => 'Account name is required.',
             'account_website.url' => 'Account website must be a valid URL.',
+            'account_phone.regex' => 'Account phone must be a valid phone number.',
         ];
     }
 }
